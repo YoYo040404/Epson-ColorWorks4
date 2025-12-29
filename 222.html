@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inkjet Coatings | Epson ColorWorks Brochure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #f0f2f5;
+            color: #333333;
+        }
+        
+        /* A4 Paper Dimensions - EXACT */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        .a4-container {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            background: white;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        .print-safe-area {
+            padding: 10mm; /* Safe print margin */
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .epson-blue { color: #003399; }
+        .epson-blue-bg { background-color: #003399; }
+        .editable:hover { outline: 1px dashed #003399; cursor: text; background-color: rgba(0,51,153,0.03); }
+        .editable:focus { outline: 2px solid #003399; background: #fff; padding: 2px; }
+        
+        /* Image Upload styling */
+        .image-container {
+            position: relative;
+            background-color: #f9fafb;
+            border: 2px dashed #d1d5db;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .image-container:hover { border-color: #003399; }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .upload-btn {
+            position: absolute;
+            z-index: 20;
+            background: rgba(255,255,255,0.95);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @media screen {
+            body { padding: 20px; }
+            .a4-container { box-shadow: 0 0 20px rgba(0,0,0,0.15); }
+        }
+
+        @media print {
+            body { 
+                background: white; 
+                padding: 0; 
+                margin: 0;
+            }
+            .no-print { display: none !important; }
+            .a4-container { 
+                box-shadow: none !important; 
+                margin: 0;
+                width: 210mm;
+                height: 297mm;
+            }
+            .image-container { border: none !important; }
+            .upload-btn { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Control Bar - Hidden in Print -->
+    <div class="no-print max-w-4xl mx-auto mb-4 bg-white border-b-4 border-blue-600 shadow-lg p-4 flex justify-between items-center rounded-lg">
+        <div class="text-right">
+            <h1 class="font-black text-lg text-gray-800 italic">APPROVED LAYOUT (Inkjet Coatings)</h1>
+            <p class="text-xs text-gray-500">העלה תמונות, בדוק את הטקסט, והדפס</p>
+        </div>
+        <button onclick="window.print()" class="epson-blue-bg text-white px-8 py-2 rounded-full font-black shadow-lg hover:opacity-90 transition">
+            🖨️ הדפס ברושור (Print)
+        </button>
+    </div>
+
+    <!-- A4 Container - EXACT 210mm x 297mm -->
+    <div class="a4-container">
+        <div class="print-safe-area">
+            
+            <!-- Header Section -->
+            <header class="mb-4">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-32">
+                        <svg viewBox="0 0 500 100" class="w-full">
+                            <text x="0" y="80" font-family="Arial, sans-serif" font-weight="900" font-size="90" fill="#003399" letter-spacing="5">EPSON</text>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <h2 contenteditable="true" class="editable text-2xl font-black epson-blue leading-none tracking-tight italic uppercase">Do Labels Differently</h2>
+                        <p contenteditable="true" class="editable text-[9px] font-bold text-gray-400 tracking-widest uppercase mt-1">Color | On-Demand | Efficiency</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 items-center">
+                    <div class="text-right">
+                        <h1 contenteditable="true" class="editable text-2xl font-black text-gray-900 leading-tight mb-3">
+                            הדפסת מדבקות תעשייתית: שליטה, גמישות וחיסכון בעלויות.
+                        </h1>
+                        <p contenteditable="true" class="editable text-sm text-gray-600 leading-snug font-medium">
+                            עברו לייצור עצמי (In-House) עם פתרונות <strong>ColorWorks</strong>. הפסיקו להיות תלויים במלאי מודפס מראש ובספקים חיצוניים. פתרון ה-In-House שלנו מעניק לכם חופש מיתוגי מלא, עמידות תעשייתית ללא פשרות, וחיסכון דרמטי בעלויות התפעול.
+                        </p>
+                    </div>
+                    <!-- Hero Image -->
+                    <div class="image-container h-40 w-full">
+                        <label class="upload-btn no-print">
+                            תמונה
+                            <input type="file" class="hidden" onchange="previewImage(this)">
+                        </label>
+                        <div class="text-center text-gray-300 pointer-events-none text-xs italic p-4">
+                            [Hero: C8000/C6500 Printer]
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="border-t-2 border-black mb-4"></div>
+
+            <!-- 6 Applications Grid -->
+            <section class="grid grid-cols-3 gap-x-4 gap-y-5 mb-4 text-right flex-grow">
+                
+                <!-- App 1: Food -->
+                <div class="border-t border-gray-300 pt-2">
+                    <div class="image-container w-full h-20 mb-2">
+                        <label class="upload-btn no-print">תמונה</label>
+                        <input type="file" class="hidden" onchange="previewImage(this)">
+                        <span class="text-[8px] text-gray-300 font-bold italic">Food & Bev</span>
+                    </div>
+                    <h3 contenteditable="true" class="editable font-black text-sm mb-1 text-gray-900">מזון ומשקאות</h3>
+                    <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight">
+                        מיתוג פרימיום ליקבים ומעדניות. הדפסת מידע משתנה (תאריכים, רכיבים) לצד לוגו צבעוני איכותי, להבלטה על המדף.
+                    </p>
+                </div>
+
+                <!-- App 2: Retail -->
+                <div class="border-t border-gray-300 pt-2">
+                    <div class="image-container w-full h-20 mb-2">
+                        <label class="upload-btn no-print">תמונה</label>
+                        <input type="file" class="hidden" onchange="previewImage(this)">
+                        <span class="text-[8px] text-gray-300 font-bold italic">Retail</span>
+                    </div>
+                    <h3 contenteditable="true" class="editable font-black text-sm mb-1 text-gray-900">קמעונאות (Retail)</h3>
+                    <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight">
+                        תגובה מהירה לשוק. יצירת תוויות מבצע, שינוי מחירים והדפסת ברקודים בזמן אמת בנקודת המכירה.
+                    </p>
+                </div>
+
+                <!-- App 3: Shelf (Retained from Layout, Polished Text) -->
+                <div class="border-t border-gray-300 pt-2">
+                    <div class="image-container w-full h-20 mb-2">
+                        <label class="upload-btn no-print">תמונה</label>
+                        <input type="file" class="hidden" onchange="previewImage(this)">
+                        <span class="text-[8px] text-gray-300 font-bold italic">Shelf Labels</span>
+                    </div>
+                    <h3 contenteditable="true" class="editable font-black text-sm mb-1 text-gray-900">סימון מדף</h3>
+                    <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight">
+                        גמישות שיווקית: הדגשת מוצרים וקידום מכירות באמצעות צבע בולט, ישירות על המדף וללא זמני המתנה.
+                    </p>
+                </div>
+
+                <!-- App 4: Logistics -->
+                <div class="border-t border-gray-300 pt-2">
+                    <div class="image-container w-full h-20 mb-2">
+                        <label class="upload-btn no-print">תמונה</label>
+                        <input type="file" class="hidden" onchange="previewImage(this)">
+                        <span class="text-[8px] text-gray-300 font-bold italic">Logistics</span>
+                    </div>
+                    <h3 contenteditable="true" class="editable font-black text-sm mb-1 text-gray-900">לוגיסטיקה ושילוח</h3>
+                    <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight">
+                        צמצום טעויות שילוח באמצעות קידוד צבע ויזואלי. הוספת תמונות מוצר למדבקת השילוח לזיהוי מהיר במחסן.
+                    </p>
+                </div>
+
+                <!-- App 5: Visitor (Retained from Layout, Polished Text) -->
+                <div class="border-t border-gray-300 pt-2">
+                    <div class="image-container w-full h-20 mb-2">
+                        <label class="upload-btn no-print">תמונה</label>
+                        <input type="file" class="hidden" onchange="previewImage(this)">
+                        <span class="text-[8px] text-gray-300 font-bold italic">Visitor/Events</span>
+                    </div>
+                    <h3 contenteditable="true" class="editable font-black text-sm mb-1 text-gray-900">תגי מבקרים</h3>
+                    <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight">
+                        זיהוי מהיר ואבטחה מוגברת עם תמונות פנים צבעוניות. חוויית מבקר משופרת ומיתוג מקצועי בכנסים וארגונים.
+                    </p>
+                </div>
+
+                <!-- App 6: GHS -->
+                <div class="border-t border-gray-300 pt-2">
+                    <div class="image-container w-full h-20 mb-2">
+                        <label class="upload-btn no-print">תמונה</label>
+                        <input type="file" class="hidden" onchange="previewImage(this)">
+                        <span class="text-[8px] text-gray-300 font-bold italic">GHS/Chemical</span>
+                    </div>
+                    <h3 contenteditable="true" class="editable font-black text-sm mb-1 text-gray-900">כימיקלים ותעשייה</h3>
+                    <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight">
+                        עמידה בתקני רגולציה מחמירים (BS5609). הדפסת יהלומי אזהרה אדומים וסמלי סיכון עמידים במיוחד לנוזלים.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Product Selector -->
+            <section class="bg-gray-50 p-3 border-t border-gray-200 rounded mb-3">
+                <h2 contenteditable="true" class="editable text-base font-black epson-blue mb-3 text-center uppercase tracking-tight italic">Find the right printer for your label needs.</h2>
+                
+                <div class="grid grid-cols-4 gap-3">
+                    <!-- C4000 -->
+                    <div class="bg-white p-2 border border-gray-200 flex flex-col items-center text-center">
+                        <div class="image-container w-16 h-16 mb-2">
+                            <label class="upload-btn no-print" style="font-size: 7px; padding: 2px 4px;">IMG</label>
+                            <input type="file" class="hidden" onchange="previewImage(this)">
+                            <span class="text-[7px] text-gray-400">C4000</span>
+                        </div>
+                        <h4 class="font-black text-gray-800 text-xs mb-0 leading-none">C4000</h4>
+                        <p class="text-[8px] font-bold text-gray-500 uppercase">Desktop Efficiency</p>
+                        <p class="text-[7px] text-gray-600 leading-tight mt-1 hidden-print-desc">
+                            איכות תמונה פוטו-ריאליסטית במארז שולחני קטן. מושלם ל-Retail.
+                        </p>
+                    </div>
+
+                    <!-- C6000 -->
+                    <div class="bg-white p-2 border border-gray-200 flex flex-col items-center text-center">
+                        <div class="image-container w-16 h-16 mb-2">
+                            <label class="upload-btn no-print" style="font-size: 7px; padding: 2px 4px;">IMG</label>
+                            <input type="file" class="hidden" onchange="previewImage(this)">
+                            <span class="text-[7px] text-gray-400">C6000</span>
+                        </div>
+                        <h4 class="font-black text-gray-800 text-xs mb-0 leading-none">C6000</h4>
+                        <p class="text-[8px] font-bold text-gray-500 uppercase">Industrial (4")</p>
+                         <p class="text-[7px] text-gray-600 leading-tight mt-1 hidden-print-desc">
+                            אינטגרציה חכמה לקווי אריזה (Print-and-Apply) ותמיכה ב-ZPL.
+                        </p>
+                    </div>
+
+                    <!-- C6500 -->
+                    <div class="bg-white p-2 border border-gray-200 flex flex-col items-center text-center">
+                        <div class="image-container w-16 h-16 mb-2">
+                            <label class="upload-btn no-print" style="font-size: 7px; padding: 2px 4px;">IMG</label>
+                            <input type="file" class="hidden" onchange="previewImage(this)">
+                            <span class="text-[7px] text-gray-400">C6500</span>
+                        </div>
+                        <h4 class="font-black text-gray-800 text-xs mb-0 leading-none">C6500</h4>
+                        <p class="text-[8px] font-bold text-gray-500 uppercase">Wide Format (8")</p>
+                         <p class="text-[7px] text-gray-600 leading-tight mt-1 hidden-print-desc">
+                            היחידה בקטגוריה לרוחב 8 אינץ'. אידיאלית לחביות כימיקלים ומשטחים.
+                        </p>
+                    </div>
+
+                    <!-- C8000 -->
+                    <div class="bg-white p-2 border-2 border-blue-600 flex flex-col items-center text-center">
+                        <div class="image-container w-16 h-16 mb-2">
+                            <label class="upload-btn no-print" style="font-size: 7px; padding: 2px 4px;">IMG</label>
+                            <input type="file" class="hidden" onchange="previewImage(this)">
+                            <span class="text-[7px] text-blue-600 font-black">C8000</span>
+                        </div>
+                        <h4 class="font-black text-gray-800 text-xs mb-0 leading-none underline decoration-blue-600">C8000</h4>
+                        <p class="text-[8px] font-bold text-blue-700 uppercase">High-Speed</p>
+                         <p class="text-[7px] text-gray-600 leading-tight mt-1 hidden-print-desc">
+                            סוס עבודה תעשייתי. 300 מ"מ/שנייה לעומסים כבדים.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-white border-t-2 border-gray-100 pt-3 mt-auto">
+                <div class="grid grid-cols-3 gap-4 items-end">
+                    <div class="col-span-2 space-y-2 text-right">
+                        <!-- Changed Logo to Text for Inkjet Coatings if no logo available, or keep Epson generic and add Partner text -->
+                        <div class="w-32">
+                             <h3 class="text-xl font-black text-gray-900 tracking-tighter">Inkjet<span class="text-blue-600">Coatings</span></h3>
+                             <p class="text-[8px] font-bold uppercase text-gray-400 tracking-widest">Authorized Partner</p>
+                        </div>
+                        
+                        <p contenteditable="true" class="editable font-black text-gray-900 text-sm underline decoration-blue-600">רוצים לחשב את החיסכון בעלות למדבקה?</p>
+                        <p contenteditable="true" class="editable text-[10px] text-gray-600 leading-tight italic border-r-2 border-blue-600 pr-2">
+                            אנחנו לא מוכרים רק מדפסת, אנחנו משדרגים את שרשרת האספקה שלכם. צרו קשר לקבלת דוגמאות הדפסה, חישוב ROI מותאם אישית והצעת מחיר.
+                        </p>
+                        <p contenteditable="true" class="editable font-black text-base text-blue-900 tracking-tight leading-tight pt-2">
+                            https://www.inkjetcoatings.com/
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <p contenteditable="true" class="editable text-[8px] font-bold text-gray-400 uppercase text-center mb-1">Visit Site</p>
+                        <div class="image-container w-20 h-20 border border-gray-200 bg-white">
+                            <label class="upload-btn no-print" style="font-size: 7px; padding: 2px 4px;">QR</label>
+                            <input type="file" class="hidden" onchange="previewImage(this)">
+                            <span class="text-[7px] text-gray-300 italic">QR Link</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-gray-100">
+                    <p contenteditable="true" class="editable text-[7px] text-gray-400 leading-tight">
+                        כל הזכויות שמורות © 2025. המפרט טכני עשוי להשתנות ללא הודעה מוקדמת. שמות המותגים הם סימנים מסחריים של החברות השונות.
+                    </p>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input) {
+            const container = input.parentElement.parentElement;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    let img = container.querySelector('img');
+                    if (!img) {
+                        img = document.createElement('img');
+                        container.appendChild(img);
+                        const span = container.querySelector('span');
+                        if (span) span.style.display = 'none';
+                        const text = container.querySelector('div');
+                        if (text) text.style.display = 'none';
+                    }
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
